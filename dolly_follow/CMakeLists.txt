@@ -19,10 +19,10 @@ set(target "dolly_follow")
 
 add_executable(${target} src/${target}.cpp)
 
-ament_target_dependencies(${target}
-  "rclcpp"
-  "geometry_msgs"
-  "sensor_msgs")
+target_link_libraries(${target}
+  rclcpp::rclcpp
+  ${geometry_msgs_TARGETS}
+  ${sensor_msgs_TARGETS})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
